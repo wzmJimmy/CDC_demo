@@ -1,0 +1,53 @@
+{
+  "name": "s3-sink",
+  "config": {
+    "connector.class": "io.confluent.connect.s3.S3SinkConnector",
+    "tasks.max": "1",
+
+    "topics.regex": "dbserver1.inventory.*",
+
+    "s3.bucket.name": "cdc-demo",
+
+    "s3.region": "us-east-1",
+
+    "store.url": "http://minio:9000",
+
+    "aws.access.key.id": "minio",
+    "aws.secret.access.key": "miniopassword",
+
+    "format.class": "io.confluent.connect.s3.format.parquet.ParquetFormat",
+
+    "flush.size": "3",
+    "rotate.schedule.interval.ms": "10000",
+
+    "partition.duration.ms": "3600000",
+    "path.format": "'dt'=YYYY-MM-dd/'hour'=HH",
+    "partitioner.class": "io.confluent.connect.storage.partitioner.TimeBasedPartitioner",
+    "timestamp.extractor": "Record",
+    "locale": "en",
+    "timezone": "UTC",
+
+    "storage.class":
+      "io.confluent.connect.s3.storage.S3Storage",
+
+    "schema.compatibility": "NONE",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+
+    "value.converter": "io.apicurio.registry.utils.converter.AvroConverter",
+
+    "value.converter.apicurio.registry.url":
+    "http://schema-registry:8080/apis/registry/v2",
+
+    "value.converter.apicurio.registry.auto-register": "true",
+
+    "behavior.on.null.values": "ignore",
+
+    "errors.tolerance": "all",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "true",
+    "transforms.unwrap.delete.handling.mode": "rewrite"
+  }
+}
